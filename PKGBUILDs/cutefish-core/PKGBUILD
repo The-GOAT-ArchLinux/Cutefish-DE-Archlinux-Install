@@ -1,0 +1,62 @@
+
+pkgname=cutefish-core
+pkgver=1.0
+pkgrel=1
+pkgdesc="CutefishOS core system components and session services"
+arch=('x86_64')
+url="https://github.com/cutefishos/cutefish-core"
+license=('BSD-3-Clause')
+
+depends=(
+    'cutefish-toolkit'
+    'cutefish-framework'
+    'accountsservice'
+    'acl'
+    'packagekit'
+    'polkit'
+    'gsettings-desktop-schemas'
+    'systemd-libs'
+    'fontconfig'
+    'icu'
+    'pipewire'
+    'wayland'
+    'ffmpeg'
+    'libva'
+    'libdrm'
+    'mesa'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'pkgconf'
+    'wayland-protocols'
+)
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/cutefish-core.git#commit=77e849021064a511b96d846bfedd5c57e2c4bddb"
+)
+
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=OFF
+
+    cmake --build build --parallel 2
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,19 @@
+pkgbase = cutefish-system-monitor
+	pkgdesc = CutefishOS system resource monitor
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/system-monitor
+	arch = x86_64
+	license = BSD-3-Clause
+	checkdepends = gtest
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	depends = cutefish-toolkit
+	depends = icu
+	optdepends = nvidia-utils: NVIDIA GPU monitoring
+	source = cutefish-system-monitor::git+https://github.com/cutefishos/system-monitor.git#commit=c7a537fee1c9919cbc7e58bddde178e628aad6b2
+	sha256sums = SKIP
+
+pkgname = cutefish-system-monitor

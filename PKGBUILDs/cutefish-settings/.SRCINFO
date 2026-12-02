@@ -1,0 +1,31 @@
+pkgbase = cutefish-settings
+	pkgdesc = CutefishOS system settings application
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/settings
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	depends = cutefish-toolkit
+	depends = cutefish-framework
+	depends = power-profiles-daemon
+	depends = libxcrypt
+	depends = icu
+	depends = fontconfig
+	depends = libxcursor
+	depends = libxkbcommon
+	depends = expat
+	depends = systemd-libs
+	depends = pipewire
+	optdepends = packagekit: software update management
+	optdepends = fprintd: fingerprint management
+	optdepends = networkmanager: network and VPN management
+	optdepends = bluez: Bluetooth management
+	optdepends = upower: battery and power information
+	source = cutefish-settings::git+https://github.com/cutefishos/settings.git#commit=e0ce505035b0f88676ea6c92812e417317f80202
+	sha256sums = SKIP
+
+pkgname = cutefish-settings

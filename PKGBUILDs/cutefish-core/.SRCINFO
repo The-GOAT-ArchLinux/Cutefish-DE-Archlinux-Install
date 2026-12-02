@@ -1,0 +1,32 @@
+pkgbase = cutefish-core
+	pkgdesc = CutefishOS core system components and session services
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/cutefish-core
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = wayland-protocols
+	depends = cutefish-toolkit
+	depends = cutefish-framework
+	depends = accountsservice
+	depends = acl
+	depends = packagekit
+	depends = polkit
+	depends = gsettings-desktop-schemas
+	depends = systemd-libs
+	depends = fontconfig
+	depends = icu
+	depends = pipewire
+	depends = wayland
+	depends = ffmpeg
+	depends = libva
+	depends = libdrm
+	depends = mesa
+	source = cutefish-core::git+https://github.com/cutefishos/cutefish-core.git#commit=77e849021064a511b96d846bfedd5c57e2c4bddb
+	sha256sums = SKIP
+
+pkgname = cutefish-core

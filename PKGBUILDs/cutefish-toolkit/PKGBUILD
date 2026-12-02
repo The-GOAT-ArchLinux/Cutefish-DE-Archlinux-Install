@@ -1,0 +1,82 @@
+
+pkgname=cutefish-toolkit
+pkgver=1.0
+pkgrel=1
+pkgdesc="Cutefish graphical UI toolkit"
+arch=('x86_64')
+url="https://github.com/cutefishos/cutefish-toolkit"
+license=('BSD-3-Clause')
+
+depends=(
+    'wayland'
+    'libglvnd'
+    'fontconfig'
+    'libxkbcommon'
+    'systemd-libs'
+    'icu'
+    'libpng'
+    'libwebp'
+    'libtiff'
+    'libheif'
+    'zlib'
+    'libjxl'
+    'freetype2'
+    'harfbuzz'
+    'libjpeg-turbo'
+    'expat'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'clang'
+    'gn'
+    'python'
+    'pkgconf'
+    'wayland-protocols'
+)
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/cutefish-toolkit.git#commit=1bd897e171eb70ea50d81efe43f53f7ebe35b2a8"
+)
+
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$srcdir/$pkgname"
+
+    # Use the system GN instead of downloading the upstream binary.
+    sed -i \
+        '/^\[\[ -x bin\/gn \]\] || python3 bin\/fetch-gn$/d' \
+        scripts/fetch-skia.sh
+
+    # Fetch the exact Skia revision pinned by the project.
+    bash scripts/fetch-skia.sh
+
+    # Ensure Skia uses the GN package provided by Arch.
+    install -d third_party/skia/bin
+    ln -sf /usr/bin/gn third_party/skia/bin/gn
+}
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=OFF
+
+    # Conservative parallelism for the Skia compilation.
+    cmake --build build --parallel 2
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

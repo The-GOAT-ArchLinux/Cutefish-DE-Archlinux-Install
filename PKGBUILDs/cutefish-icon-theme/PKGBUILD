@@ -1,0 +1,36 @@
+pkgname=cutefish-icon-theme
+pkgver=1.0
+pkgrel=1
+pkgdesc="CutefishOS icon theme based on Colloid"
+arch=('any')
+url="https://github.com/cutefishos/icons"
+license=('GPL-3.0-only')
+
+makedepends=(
+    'git'
+    'cmake'
+    'gtk-update-icon-cache'
+)
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/icons.git#commit=79e92537a2c67d7023db9fd9395b36f09de18218"
+)
+
+sha256sums=('SKIP')
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_DATADIR=share
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 README.md \
+        "$pkgdir/usr/share/doc/$pkgname/README.md"
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+

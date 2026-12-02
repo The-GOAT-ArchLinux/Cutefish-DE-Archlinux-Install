@@ -1,0 +1,27 @@
+pkgbase = cutefish-ghostty-vt
+	pkgdesc = Static libghostty-vt library for Cutefish Terminal
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/ghostty-org/ghostty
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	license = BSD-3-Clause
+	license = Unicode-3.0
+	makedepends = minisign
+	makedepends = llvm
+	options = !strip
+	source = libghostty-vt-1.0.1.tar.gz::https://release.files.ghostty.org/libghostty-vt/1.0.1/libghostty-vt-1.0.1.tar.gz
+	source = libghostty-vt-1.0.1.tar.gz.minisig::https://release.files.ghostty.org/libghostty-vt/1.0.1/libghostty-vt-1.0.1.tar.gz.minisig
+	source = libghostty-vt-1.0.1-deps.tar.gz::https://release.files.ghostty.org/libghostty-vt/1.0.1/libghostty-vt-1.0.1-deps.tar.gz
+	source = libghostty-vt-1.0.1-deps.tar.gz.minisig::https://release.files.ghostty.org/libghostty-vt/1.0.1/libghostty-vt-1.0.1-deps.tar.gz.minisig
+	source = zig-x86_64-linux-0.17.1.tar.xz::https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz
+	source = zig-x86_64-linux-0.17.1.tar.xz.minisig::https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz.minisig
+	sha256sums = 333dfce97641ef9b536bb9e08907ad86abaaada50e8f7417b70d9284adef37aa
+	sha256sums = SKIP
+	sha256sums = 91a4e10960a52bf5bf4b15aa2a2cddaff8a89d6cd903d3055bda4fd17de3356d
+	sha256sums = SKIP
+	sha256sums = 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
+	sha256sums = SKIP
+
+pkgname = cutefish-ghostty-vt

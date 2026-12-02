@@ -1,0 +1,71 @@
+
+pkgname=cutefish-framework
+pkgver=1.0
+pkgrel=1
+pkgdesc="Cutefish system framework and shared components"
+arch=('x86_64')
+url="https://github.com/cutefishos/cutefish-framework"
+license=('BSD-3-Clause')
+
+depends=(
+    'cutefish-toolkit'
+    'abseil-cpp'
+    'fontconfig'
+    'freetype2'
+    'harfbuzz'
+    'highway'
+    'icu'
+    'libjpeg-turbo'
+    'lcms2'
+    'openjpeg2'
+    'libpng'
+    'systemd-libs'
+    'pipewire'
+    'zlib'
+    'bluez'
+    'gnome-keyring'
+    'networkmanager'
+    'pipewire-pulse'
+    'upower'
+    'wireplumber'
+)
+
+makedepends=(
+    'git'
+    'curl'
+    'cmake'
+    'ninja'
+    'pkgconf'
+)
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/cutefish-framework.git#commit=c738f9b2bc5d6e58b0ff0d79b7269daa32602aeb"
+)
+
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$srcdir/$pkgname"
+    bash scripts/fetch-pdfium.sh
+}
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=OFF
+
+    cmake --build build --parallel 2
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

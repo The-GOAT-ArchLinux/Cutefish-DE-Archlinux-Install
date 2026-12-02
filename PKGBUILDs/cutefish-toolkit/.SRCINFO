@@ -1,0 +1,35 @@
+pkgbase = cutefish-toolkit
+	pkgdesc = Cutefish graphical UI toolkit
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/cutefish-toolkit
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = clang
+	makedepends = gn
+	makedepends = python
+	makedepends = pkgconf
+	makedepends = wayland-protocols
+	depends = wayland
+	depends = libglvnd
+	depends = fontconfig
+	depends = libxkbcommon
+	depends = systemd-libs
+	depends = icu
+	depends = libpng
+	depends = libwebp
+	depends = libtiff
+	depends = libheif
+	depends = zlib
+	depends = libjxl
+	depends = freetype2
+	depends = harfbuzz
+	depends = libjpeg-turbo
+	depends = expat
+	source = cutefish-toolkit::git+https://github.com/cutefishos/cutefish-toolkit.git#commit=1bd897e171eb70ea50d81efe43f53f7ebe35b2a8
+	sha256sums = SKIP
+
+pkgname = cutefish-toolkit

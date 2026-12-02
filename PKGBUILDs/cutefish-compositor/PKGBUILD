@@ -1,0 +1,85 @@
+
+pkgname=cutefish-compositor
+pkgver=1.0
+pkgrel=1
+pkgdesc="CutefishOS Wayland compositor and desktop shell"
+arch=('x86_64')
+url="https://github.com/cutefishos/cutefish-compositor"
+license=('BSD-3-Clause')
+
+depends=(
+    'cutefish-toolkit'
+    'cutefish-framework'
+    'seatd'
+    'wayland'
+    'libdrm'
+    'mesa'
+    'libglvnd'
+    'libxkbcommon'
+    'libinput'
+    'systemd-libs'
+    'fontconfig'
+    'freetype2'
+    'harfbuzz'
+    'icu'
+    'pam'
+    'libxcb'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'pkgconf'
+    'wayland-protocols'
+    'cutefish-toolkit'
+    'cutefish-framework'
+    'seatd'
+    'wayland'
+    'libdrm'
+    'mesa'
+    'libglvnd'
+    'libxkbcommon'
+    'libinput'
+    'systemd-libs'
+    'fontconfig'
+    'freetype2'
+    'harfbuzz'
+    'icu'
+    'pam'
+    'libxcb'
+)
+
+optdepends=(
+    'xorg-xwayland: compatibility with X11 applications'
+    'adwaita-icon-theme: fallback icon theme'
+    'fprintd: fingerprint authentication on the lock screen'
+)
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/cutefish-compositor.git#commit=1b8dffbba99669b08a507f288bc3f22085df1a31"
+)
+
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DCMAKE_INSTALL_SYSCONFDIR=/etc \
+        -DBUILD_TESTING=OFF \
+        -DCUTEFISH_ENABLE_XWAYLAND=ON
+
+    cmake --build build --parallel 2
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+    install -Dm644 LICENSE \
+       "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

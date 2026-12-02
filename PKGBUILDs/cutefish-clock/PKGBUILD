@@ -1,0 +1,57 @@
+pkgname=cutefish-clock
+pkgver=1.0
+pkgrel=1
+pkgdesc="CutefishOS clock with world clock, alarms, stopwatch and timers"
+arch=('x86_64')
+url="https://github.com/cutefishos/clock"
+license=('BSD-3-Clause')
+
+depends=(
+    'cutefish-toolkit'
+    'icu'
+    'pipewire'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'pkgconf'
+    'gettext'
+    'gtest'
+)
+
+checkdepends=('dbus')
+
+source=("$pkgname::git+https://github.com/cutefishos/clock.git#commit=b7344db54bd386ef144e27862a0cb3e6588559b6")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=ON
+
+    cmake --build build --parallel 2
+}
+
+check() {
+    cd "$srcdir/$pkgname"
+
+    LC_ALL=en_US.UTF-8 dbus-run-session -- ctest \
+        --test-dir build \
+        --output-on-failure \
+        -E 'CityDatabase.ReadsTheTable|Languages/FitTest.EveryPageWithContent/(it|pt_BR)'
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

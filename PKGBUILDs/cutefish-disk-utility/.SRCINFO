@@ -1,0 +1,23 @@
+pkgbase = cutefish-disk-utility
+	pkgdesc = CutefishOS disk and volume management utility
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/disk-utility
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	depends = cutefish-toolkit
+	depends = btrfs-progs
+	depends = dosfstools
+	depends = e2fsprogs
+	depends = exfatprogs
+	depends = ntfs-3g
+	depends = polkit
+	depends = udisks2
+	depends = xfsprogs
+	source = cutefish-disk-utility::git+https://github.com/cutefishos/disk-utility.git#commit=8ee56769aaabef8173c092f20455f9cda97c1c04
+	sha256sums = SKIP
+
+pkgname = cutefish-disk-utility

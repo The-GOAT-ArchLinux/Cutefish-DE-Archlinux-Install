@@ -1,0 +1,53 @@
+
+pkgname=cutefish-disk-utility
+pkgver=1.0
+pkgrel=1
+pkgdesc="CutefishOS disk and volume management utility"
+arch=('x86_64')
+url="https://github.com/cutefishos/disk-utility"
+license=('BSD-3-Clause')
+
+depends=(
+    'cutefish-toolkit'
+    'btrfs-progs'
+    'dosfstools'
+    'e2fsprogs'
+    'exfatprogs'
+    'ntfs-3g'
+    'polkit'
+    'udisks2'
+    'xfsprogs'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+)
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/disk-utility.git#commit=8ee56769aaabef8173c092f20455f9cda97c1c04"
+)
+
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=OFF
+
+    cmake --build build --parallel 2
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

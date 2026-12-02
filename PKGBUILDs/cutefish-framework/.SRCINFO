@@ -1,0 +1,36 @@
+pkgbase = cutefish-framework
+	pkgdesc = Cutefish system framework and shared components
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/cutefish-framework
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = curl
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	depends = cutefish-toolkit
+	depends = abseil-cpp
+	depends = fontconfig
+	depends = freetype2
+	depends = harfbuzz
+	depends = highway
+	depends = icu
+	depends = libjpeg-turbo
+	depends = lcms2
+	depends = openjpeg2
+	depends = libpng
+	depends = systemd-libs
+	depends = pipewire
+	depends = zlib
+	depends = bluez
+	depends = gnome-keyring
+	depends = networkmanager
+	depends = pipewire-pulse
+	depends = upower
+	depends = wireplumber
+	source = cutefish-framework::git+https://github.com/cutefishos/cutefish-framework.git#commit=c738f9b2bc5d6e58b0ff0d79b7269daa32602aeb
+	sha256sums = SKIP
+
+pkgname = cutefish-framework

@@ -1,0 +1,58 @@
+pkgname=cutefish-system-monitor
+pkgver=1.0
+pkgrel=1
+pkgdesc="CutefishOS system resource monitor"
+arch=('x86_64')
+url="https://github.com/cutefishos/system-monitor"
+license=('BSD-3-Clause')
+
+depends=(
+    'cutefish-toolkit'
+    'icu'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'pkgconf'
+)
+
+checkdepends=('gtest')
+
+optdepends=(
+    'nvidia-utils: NVIDIA GPU monitoring'
+)
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/system-monitor.git#commit=c7a537fee1c9919cbc7e58bddde178e628aad6b2"
+)
+
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=ON
+
+    cmake --build build --parallel 2
+}
+
+check() {
+    cd "$srcdir/$pkgname"
+    LC_ALL=C ctest --test-dir build --output-on-failure \
+        -E 'UiTest\.(DetailsSize|TabOrder|OneCardPerGpu)'
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

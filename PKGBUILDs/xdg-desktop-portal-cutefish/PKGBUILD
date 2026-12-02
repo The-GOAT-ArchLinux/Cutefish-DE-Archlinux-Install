@@ -1,0 +1,59 @@
+
+pkgname=xdg-desktop-portal-cutefish
+pkgver=1.0
+pkgrel=1
+pkgdesc="Cutefish XDG Desktop Portal backend"
+arch=('x86_64')
+url="https://github.com/cutefishos/xdg-desktop-portal-cutefish"
+license=('BSD-3-Clause')
+
+depends=(
+    'cutefish-toolkit'
+    'xdg-desktop-portal'
+    'pipewire'
+    'libdrm'
+    'mesa'
+    'systemd-libs'
+    'wayland'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'pkgconf'
+    'wayland-protocols'
+)
+
+optdepends=(
+    'cutefish-compositor: Cutefish desktop compositor'
+    'xdg-desktop-portal-gtk: GTK portal fallback'
+)
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/xdg-desktop-portal-cutefish.git#commit=ae7c5f93b1acc627926f0a5bf4dcbf4e8badfbc7"
+)
+
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DCMAKE_INSTALL_LIBEXECDIR=libexec \
+        -DBUILD_TESTING=OFF
+
+    cmake --build build --parallel 2
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

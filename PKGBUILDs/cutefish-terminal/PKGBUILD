@@ -1,0 +1,50 @@
+pkgname=cutefish-terminal
+pkgver=1.0
+pkgrel=1
+pkgdesc="CutefishOS terminal emulator with Ghostty VT"
+arch=('x86_64')
+url="https://github.com/cutefishos/terminal"
+license=('BSD-3-Clause')
+
+depends=(
+    'cutefish-toolkit'
+    'cutefish-ghostty-vt'
+    'pcre2'
+    'libxkbcommon'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'pkgconf'
+)
+
+provides=('x-terminal-emulator')
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/terminal.git#commit=58a2ab6c6b2a3e24f3fdc05b6310903b45b59113"
+)
+
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=OFF
+
+    cmake --build build --parallel 2
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

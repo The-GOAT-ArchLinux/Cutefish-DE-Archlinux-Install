@@ -1,0 +1,21 @@
+pkgbase = cutefish-clock
+	pkgdesc = CutefishOS clock with world clock, alarms, stopwatch and timers
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/clock
+	arch = x86_64
+	license = BSD-3-Clause
+	checkdepends = dbus
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = gettext
+	makedepends = gtest
+	depends = cutefish-toolkit
+	depends = icu
+	depends = pipewire
+	source = cutefish-clock::git+https://github.com/cutefishos/clock.git#commit=b7344db54bd386ef144e27862a0cb3e6588559b6
+	sha256sums = SKIP
+
+pkgname = cutefish-clock

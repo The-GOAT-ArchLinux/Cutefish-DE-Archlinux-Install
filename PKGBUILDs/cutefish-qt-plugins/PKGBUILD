@@ -1,0 +1,78 @@
+
+pkgname=cutefish-qt-plugins
+pkgver=1.0
+pkgrel=1
+pkgdesc="CutefishOS Qt platform theme, touchpad scrolling and image plugins"
+arch=('x86_64')
+url="https://github.com/cutefishos/qt-plugins"
+license=('BSD-3-Clause')
+
+depends=(
+    'qt6-base'
+    'qt6-declarative'
+    'wayland'
+    'librsvg'
+    'libheif'
+    'libjxl'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'pkgconf'
+    'wayland-protocols'
+)
+
+checkdepends=(
+    'dbus'
+)
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/qt-plugins.git#commit=8d79992d37764b6e487b7e7a16c83eab6f4b69ee"
+)
+
+sha256sums=('SKIP')
+
+
+prepare() {
+    cd "$srcdir/$pkgname"
+
+    # Qt 6.12 removed the QWindow* overload.
+    # The no-argument overload sends a global theme-change notification.
+    sed -i \
+        '/for (auto \*window : qGuiApp->allWindows()) {/,/^[[:space:]]*}/c\
+            QWindowSystemInterface::handleThemeChange();' \
+        platformtheme/platformtheme.cpp
+}
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    export PATH="/usr/lib/qt6/bin:$PATH"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=ON
+
+    cmake --build build --parallel 2
+}
+
+check() {
+    cd "$srcdir/$pkgname"
+
+    dbus-run-session -- ctest \
+        --test-dir build \
+        --output-on-failure
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

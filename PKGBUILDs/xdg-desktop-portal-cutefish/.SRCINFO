@@ -1,0 +1,25 @@
+pkgbase = xdg-desktop-portal-cutefish
+	pkgdesc = Cutefish XDG Desktop Portal backend
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/xdg-desktop-portal-cutefish
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = wayland-protocols
+	depends = cutefish-toolkit
+	depends = xdg-desktop-portal
+	depends = pipewire
+	depends = libdrm
+	depends = mesa
+	depends = systemd-libs
+	depends = wayland
+	optdepends = cutefish-compositor: Cutefish desktop compositor
+	optdepends = xdg-desktop-portal-gtk: GTK portal fallback
+	source = xdg-desktop-portal-cutefish::git+https://github.com/cutefishos/xdg-desktop-portal-cutefish.git#commit=ae7c5f93b1acc627926f0a5bf4dcbf4e8badfbc7
+	sha256sums = SKIP
+
+pkgname = xdg-desktop-portal-cutefish

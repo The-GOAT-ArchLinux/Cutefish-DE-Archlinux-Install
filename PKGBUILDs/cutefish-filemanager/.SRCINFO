@@ -1,0 +1,31 @@
+pkgbase = cutefish-filemanager
+	pkgdesc = CutefishOS File Manager
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/filemanager
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	depends = cutefish-toolkit
+	depends = cutefish-framework
+	depends = udisks2
+	depends = util-linux
+	depends = fuse3
+	depends = libssh
+	depends = smbclient
+	depends = libmtp
+	depends = systemd-libs
+	depends = icu
+	depends = zlib
+	depends = bzip2
+	depends = xz
+	depends = lzfse
+	depends = libarchive
+	depends = libzip
+	source = cutefish-filemanager::git+https://github.com/cutefishos/filemanager.git#commit=36a6b30be32f70dcd80f187231af46cb29bf3dfc
+	sha256sums = SKIP
+
+pkgname = cutefish-filemanager

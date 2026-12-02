@@ -1,0 +1,20 @@
+pkgbase = cutefish-terminal
+	pkgdesc = CutefishOS terminal emulator with Ghostty VT
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/terminal
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	depends = cutefish-toolkit
+	depends = cutefish-ghostty-vt
+	depends = pcre2
+	depends = libxkbcommon
+	provides = x-terminal-emulator
+	source = cutefish-terminal::git+https://github.com/cutefishos/terminal.git#commit=58a2ab6c6b2a3e24f3fdc05b6310903b45b59113
+	sha256sums = SKIP
+
+pkgname = cutefish-terminal

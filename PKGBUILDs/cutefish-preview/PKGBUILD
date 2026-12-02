@@ -1,0 +1,56 @@
+pkgname=cutefish-preview
+pkgver=1.0
+pkgrel=1
+pkgdesc="CutefishOS file and document preview application"
+arch=('x86_64')
+url="https://github.com/cutefishos/preview"
+license=('BSD-3-Clause')
+
+depends=(
+    'cutefish-toolkit'
+    'cutefish-framework'
+    'libpng'
+)
+
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'pkgconf'
+    'gettext'
+)
+
+checkdepends=('gtest')
+
+source=(
+    "$pkgname::git+https://github.com/cutefishos/preview.git#commit=49734177b4d1a48f4beec2bfc8093670596224ce"
+)
+
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build -S . -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=ON
+
+    cmake --build build --parallel 2
+}
+
+check() {
+    cd "$srcdir/$pkgname"
+
+    ctest --test-dir build --output-on-failure
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+
+    install -Dm644 LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

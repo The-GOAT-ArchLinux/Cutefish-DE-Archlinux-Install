@@ -1,0 +1,20 @@
+pkgbase = cutefish-preview
+	pkgdesc = CutefishOS file and document preview application
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/preview
+	arch = x86_64
+	license = BSD-3-Clause
+	checkdepends = gtest
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = gettext
+	depends = cutefish-toolkit
+	depends = cutefish-framework
+	depends = libpng
+	source = cutefish-preview::git+https://github.com/cutefishos/preview.git#commit=49734177b4d1a48f4beec2bfc8093670596224ce
+	sha256sums = SKIP
+
+pkgname = cutefish-preview

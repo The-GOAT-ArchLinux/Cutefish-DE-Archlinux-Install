@@ -1,0 +1,23 @@
+pkgbase = cutefish-qt-plugins
+	pkgdesc = CutefishOS Qt platform theme, touchpad scrolling and image plugins
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/cutefishos/qt-plugins
+	arch = x86_64
+	license = BSD-3-Clause
+	checkdepends = dbus
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = wayland-protocols
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = wayland
+	depends = librsvg
+	depends = libheif
+	depends = libjxl
+	source = cutefish-qt-plugins::git+https://github.com/cutefishos/qt-plugins.git#commit=8d79992d37764b6e487b7e7a16c83eab6f4b69ee
+	sha256sums = SKIP
+
+pkgname = cutefish-qt-plugins
